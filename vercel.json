@@ -1,6 +1,7 @@
 {
   "framework": null,
-  "buildCommand": null,
+  "buildCommand": "",
   "outputDirectory": "public",
-  "devCommand": null
+  "devCommand": "",
+  "installCommand": ""
 }
