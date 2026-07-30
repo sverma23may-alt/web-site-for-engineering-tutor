@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Receipt | Engineering Tutor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #eef2f7; }
+        .rcpt-wrap { max-width: 640px; margin: 40px auto; }
+        .rcpt {
+            background: #fff; border-radius: 14px; padding: 35px;
+            box-shadow: 0 16px 40px rgba(0,0,0,.12); border-top: 6px solid #0d6efd;
+        }
+        .rcpt table td { padding: 8px 0; }
+        .rcpt .paid { background: #e7f7ec; color: #1a7f37; font-weight: 700; padding: 6px 14px; border-radius: 50px; }
+        @media print { body { background: #fff; } .no-print { display: none; } .rcpt-wrap { margin: 0; } }
+    </style>
+</head>
+
+<body>
+
+<div class="rcpt-wrap">
+    <div class="rcpt" id="rcpt">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <span class="logo-circle" style="background:#ffc107;color:#000;display:inline-flex;align-items:center;justify-content:center;font-weight:700;border-radius:50%;width:42px;height:42px;">ET</span>
+                <div><strong>Engineering Tutor</strong><div class="small text-muted">Delhi, India</div></div>
+            </div>
+            <span class="paid">PAID</span>
+        </div>
+
+        <h5 class="text-center mb-3">FEE RECEIPT</h5>
+
+        <table class="w-100">
+            <tr><td class="text-muted">Receipt No</td><td class="text-end fw-bold" id="rId">—</td></tr>
+            <tr><td class="text-muted">Date</td><td class="text-end" id="rDate">—</td></tr>
+            <tr><td class="text-muted">Student Name</td><td class="text-end" id="rName">—</td></tr>
+            <tr><td class="text-muted">Course</td><td class="text-end" id="rCourse">—</td></tr>
+            <tr><td class="text-muted">Payment Mode</td><td class="text-end" id="rMode">—</td></tr>
+            <tr><td class="text-muted">Transaction ID</td><td class="text-end" id="rTxn">—</td></tr>
+        </table>
+
+        <hr>
+        <div class="d-flex justify-content-between">
+            <strong>Total Paid</strong>
+            <strong class="text-primary" id="rAmount">—</strong>
+        </div>
+        <p class="text-muted small mt-3">Thank you for enrolling with Engineering Tutor.</p>
+    </div>
+
+    <div class="text-center mt-3 no-print">
+        <button class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer"></i> Print / Save PDF</button>
+        <a href="admin.html" class="btn btn-outline-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    const id = new URLSearchParams(location.search).get("id");
+    if (id) {
+        fetch("/api/receipt/" + id).then(r => r.json()).then(d => {
+            if (d.error) { document.getElementById("rId").textContent = "Invalid receipt"; return; }
+            document.getElementById("rId").textContent = d.id || "—";
+            document.getElementById("rDate").textContent = d.date || d.createdAt || "—";
+            document.getElementById("rName").textContent = d.student || "—";
+            document.getElementById("rCourse").textContent = d.course || "—";
+            document.getElementById("rMode").textContent = d.mode || "—";
+            document.getElementById("rTxn").textContent = d.txn || "—";
+            document.getElementById("rAmount").textContent = "₹" + Number(d.amount || 0).toLocaleString("en-IN");
+        });
+    }
+</script>
+
+</body>
+</html>

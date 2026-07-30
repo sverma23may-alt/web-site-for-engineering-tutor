@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Engineering Tutor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body { background: #f4f6fb; }
+        .admin-side { background: #0d1b2a; min-height: 100vh; color: #fff; }
+        .admin-side a { color: #cbd5e1; text-decoration: none; display: block; padding: 12px 16px; border-radius: 8px; }
+        .admin-side a:hover, .admin-side a.active { background: #ffc107; color: #000; }
+        .admin-card { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+        .course-row img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+    <!-- SIDEBAR -->
+    <div class="col-lg-2 admin-side p-3">
+        <h5 class="px-2 mb-4"><i class="bi bi-speedometer2"></i> ET Admin</h5>
+        <a href="#" class="active" data-tab="site"><i class="bi bi-gear"></i> Site Content</a>
+        <a href="#" data-tab="courses"><i class="bi bi-book"></i> Courses & Prices</a>
+        <a href="#" data-tab="list"><i class="bi bi-list-ul"></i> Course Catalog</a>
+        <a href="#" data-tab="cert"><i class="bi bi-patch-check"></i> Certification</a>
+        <a href="#" data-tab="leave"><i class="bi bi-calendar-x"></i> Leave Mgmt</a>
+        <a href="#" data-tab="receipt"><i class="bi bi-receipt"></i> Fee Receipts</a>
+        <a href="/" target="_blank"><i class="bi bi-box-arrow-up-right"></i> View Site</a>
+        <a href="#" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="col-lg-10 p-4">
+
+        <div id="loginWrap">
+            <div class="admin-card mx-auto" style="max-width:420px;margin-top:8vh;">
+                <h4 class="mb-3"><i class="bi bi-lock"></i> Admin Login</h4>
+                <input type="password" id="adminPass" class="form-control mb-3" placeholder="Admin password">
+                <button class="btn btn-primary w-100" id="loginBtn">Login</button>
+                <p class="text-muted small mt-3">Default password is set in .env as ADMIN_PASSWORD (currently <code>admin123</code>).</p>
+                <p id="loginErr" class="text-danger mt-2" style="display:none;">Wrong password.</p>
+            </div>
+        </div>
+
+        <div id="dashWrap" style="display:none;">
+
+            <!-- SITE CONTENT -->
+            <div class="tab-pane" id="tab-site">
+                <div class="admin-card mb-4">
+                    <h4 class="mb-3"><i class="bi bi-gear"></i> Site Content</h4>
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label">Hero Title</label><input class="form-control" id="heroTitle"></div>
+                        <div class="col-md-6"><label class="form-label">CTA Title</label><input class="form-control" id="ctaTitle"></div>
+                        <div class="col-12"><label class="form-label">Hero Subtitle</label><input class="form-control" id="heroSubtitle"></div>
+                        <div class="col-12"><label class="form-label">CTA Text</label><input class="form-control" id="ctaText"></div>
+                        <div class="col-12"><label class="form-label">About (Chhattisgarh) Title</label><input class="form-control" id="aboutCgTitle"></div>
+                        <div class="col-12"><label class="form-label">About (Chhattisgarh) Text</label><textarea class="form-control" id="aboutCgText" rows="3"></textarea></div>
+                        <div class="col-md-3"><label class="form-label">Students</label><input class="form-control" id="statStudents"></div>
+                        <div class="col-md-3"><label class="form-label">Courses</label><input class="form-control" id="statCourses"></div>
+                        <div class="col-md-3"><label class="form-label">Mentors</label><input class="form-control" id="statMentors"></div>
+                        <div class="col-md-3"><label class="form-label">Placement</label><input class="form-control" id="statPlacement"></div>
+                    </div>
+                    <button class="btn btn-success mt-3" id="saveSite"><i class="bi bi-check2"></i> Save Site Content</button>
+                    <span id="siteMsg" class="text-success ms-3" style="display:none;">Saved!</span>
+                </div>
+            </div>
+
+            <!-- COURSES -->
+            <div class="tab-pane" id="tab-courses" style="display:none;">
+                <div class="admin-card mb-4">
+                    <h4 class="mb-3"><i class="bi bi-book"></i> Flagship Courses & Prices</h4>
+                    <div id="courseEditor"></div>
+                    <button class="btn btn-success mt-3" id="saveCourses"><i class="bi bi-check2"></i> Save Courses</button>
+                    <span id="courseMsg" class="text-success ms-3" style="display:none;">Saved!</span>
+                </div>
+            </div>
+
+            <!-- CATALOG LIST -->
+            <div class="tab-pane" id="tab-list" style="display:none;">
+                <div class="admin-card">
+                    <h4 class="mb-3"><i class="bi bi-list-ul"></i> Course Catalog (Extra 114)</h4>
+                    <p class="text-muted">One course name per line. These appear on the catalog page.</p>
+                    <textarea class="form-control" id="extraList" rows="14"></textarea>
+                    <button class="btn btn-success mt-3" id="saveList"><i class="bi bi-check2"></i> Save Catalog</button>
+                    <span id="listMsg" class="text-success ms-3" style="display:none;">Saved!</span>
+                </div>
+            </div>
+
+            <!-- CERTIFICATION -->
+            <div class="tab-pane" id="tab-cert" style="display:none;">
+                <div class="admin-card mb-4">
+                    <h4 class="mb-3"><i class="bi bi-patch-check"></i> Issue Certificate</h4>
+                    <div class="row g-2">
+                        <div class="col-md-6"><input class="form-control" id="certStudent" placeholder="Student Name"></div>
+                        <div class="col-md-6"><input class="form-control" id="certCourse" placeholder="Course Name"></div>
+                        <div class="col-md-6"><input class="form-control" id="certDate" placeholder="Date (e.g. 20 Jul 2026)"></div>
+                        <div class="col-md-6"><button class="btn btn-primary w-100" id="issueCert"><i class="bi bi-plus-lg"></i> Issue Certificate</button></div>
+                    </div>
+                    <span id="certMsg" class="text-success ms-2" style="display:none;">Issued!</span>
+                </div>
+                <div class="admin-card">
+                    <h5 class="mb-3">Issued Certificates</h5>
+                    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Student</th><th>Course</th><th>Date</th><th>Link</th><th></th></tr></thead><tbody id="certBody"></tbody></table></div>
+                </div>
+            </div>
+
+            <!-- LEAVE MANAGEMENT -->
+            <div class="tab-pane" id="tab-leave" style="display:none;">
+                <div class="admin-card mb-4">
+                    <h4 class="mb-3"><i class="bi bi-calendar-x"></i> Add Leave Request</h4>
+                    <div class="row g-2">
+                        <div class="col-md-4"><input class="form-control" id="leaveStudent" placeholder="Student / Staff Name"></div>
+                        <div class="col-md-3"><input class="form-control" id="leaveFrom" placeholder="From (dd/mm/yyyy)"></div>
+                        <div class="col-md-3"><input class="form-control" id="leaveTo" placeholder="To (dd/mm/yyyy)"></div>
+                        <div class="col-md-2"><input class="form-control" id="leaveReason" placeholder="Reason"></div>
+                    </div>
+                    <div class="row g-2 mt-1">
+                        <div class="col-md-3">
+                            <select class="form-control" id="leaveStatus">
+                                <option>Pending</option><option>Approved</option><option>Rejected</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3"><button class="btn btn-primary w-100" id="addLeave"><i class="bi bi-plus-lg"></i> Add Leave</button></div>
+                    </div>
+                    <span id="leaveMsg" class="text-success ms-2" style="display:none;">Added!</span>
+                </div>
+                <div class="admin-card">
+                    <h5 class="mb-3">Leave Records</h5>
+                    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Name</th><th>From</th><th>To</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody id="leaveBody"></tbody></table></div>
+                </div>
+            </div>
+
+            <!-- FEE RECEIPTS -->
+            <div class="tab-pane" id="tab-receipt" style="display:none;">
+                <div class="admin-card mb-4">
+                    <h4 class="mb-3"><i class="bi bi-receipt"></i> Generate Fee Receipt</h4>
+                    <div class="row g-2">
+                        <div class="col-md-4"><input class="form-control" id="rcptStudent" placeholder="Student Name"></div>
+                        <div class="col-md-4"><input class="form-control" id="rcptCourse" placeholder="Course"></div>
+                        <div class="col-md-4"><input class="form-control" id="rcptAmount" type="number" placeholder="Amount (₹)"></div>
+                        <div class="col-md-4"><input class="form-control" id="rcptMode" placeholder="Mode (UPI/Card)"></div>
+                        <div class="col-md-4"><input class="form-control" id="rcptTxn" placeholder="Transaction ID"></div>
+                        <div class="col-md-4"><input class="form-control" id="rcptDate" placeholder="Date (dd/mm/yyyy)"></div>
+                    </div>
+                    <div class="row g-2 mt-1">
+                        <div class="col-md-3"><button class="btn btn-primary w-100" id="genReceipt"><i class="bi bi-plus-lg"></i> Generate Receipt</button></div>
+                    </div>
+                    <span id="rcptMsg" class="text-success ms-2" style="display:none;">Generated!</span>
+                </div>
+                <div class="admin-card">
+                    <h5 class="mb-3">Receipts</h5>
+                    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Receipt</th><th>Student</th><th>Course</th><th>Amount</th><th>Link</th><th></th></tr></thead><tbody id="rcptBody"></tbody></table></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let TOKEN = localStorage.getItem("et_admin_token") || "";
+    let CONTENT = null;
+
+    function api(path, opts = {}) {
+        opts.headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+        if (TOKEN) opts.headers["x-admin-token"] = TOKEN;
+        return fetch(path, opts).then(r => r.json());
+    }
+
+    // Tab switching
+    document.querySelectorAll(".admin-side a[data-tab]").forEach(a => {
+        a.addEventListener("click", e => {
+            e.preventDefault();
+            document.querySelectorAll(".admin-side a").forEach(x => x.classList.remove("active"));
+            a.classList.add("active");
+            const tab = a.dataset.tab;
+            document.querySelectorAll(".tab-pane").forEach(p => p.style.display = "none");
+            document.getElementById("tab-" + tab).style.display = "block";
+        });
+    });
+
+    async function login() {
+        const pw = document.getElementById("adminPass").value;
+        document.getElementById("loginErr").style.display = "none";
+        try {
+            const res = await api("/api/admin/login", { method: "POST", body: JSON.stringify({ password: pw }) });
+            if (res.ok) {
+                TOKEN = res.token;
+                localStorage.setItem("et_admin_token", TOKEN);
+                showDash();
+            } else {
+                document.getElementById("loginErr").style.display = "block";
+                document.getElementById("loginErr").textContent = "Wrong password. Try admin123";
+            }
+        } catch (e) {
+            document.getElementById("loginErr").style.display = "block";
+            document.getElementById("loginErr").textContent = "Cannot reach server. Open via http://localhost:3000/admin.html (not a local file).";
+        }
+    }
+
+    function logout() {
+        api("/api/admin/logout", { method: "POST" });
+        localStorage.removeItem("et_admin_token");
+        TOKEN = "";
+        location.reload();
+    }
+
+    async function showDash() {
+        document.getElementById("loginWrap").style.display = "none";
+        document.getElementById("dashWrap").style.display = "block";
+        CONTENT = await api("/api/admin/content");
+        fillSite();
+        fillCourses();
+        fillList();
+        loadCerts(); loadLeaves(); loadReceipts();
+    }
+
+    async function delColl(name, id) {
+        await api(`/api/admin/${name}/${id}`, { method: "DELETE" });
+    }
+
+    function fillSite() {
+        const s = CONTENT.site || {};
+        document.getElementById("heroTitle").value = s.heroTitle || "";
+        document.getElementById("heroSubtitle").value = s.heroSubtitle || "";
+        document.getElementById("ctaTitle").value = s.ctaTitle || "";
+        document.getElementById("ctaText").value = s.ctaText || "";
+        document.getElementById("aboutCgTitle").value = s.aboutCgTitle || "";
+        document.getElementById("aboutCgText").value = s.aboutCgText || "";
+        const st = s.stats || {};
+        document.getElementById("statStudents").value = st.students || "";
+        document.getElementById("statCourses").value = st.courses || "";
+        document.getElementById("statMentors").value = st.mentors || "";
+        document.getElementById("statPlacement").value = st.placement || "";
+    }
+
+    function fillCourses() {
+        const box = document.getElementById("courseEditor");
+        box.innerHTML = CONTENT.flagship.map((c, i) => `
+            <div class="row g-2 align-items-center border rounded p-2 mb-2" data-i="${i}">
+                <div class="col-md-3"><input class="form-control" data-f="name" value="${c.name}"></div>
+                <div class="col-md-2"><input class="form-control" data-f="cat" value="${c.cat}"></div>
+                <div class="col-md-2"><input class="form-control" type="number" data-f="fee" value="${c.fee}"></div>
+                <div class="col-md-1"><input class="form-control" data-f="rating" value="${c.rating}"></div>
+                <div class="col-md-4"><input class="form-control" data-f="desc" value="${c.desc}"></div>
+            </div>
+        `).join("");
+    }
+
+    function fillList() {
+        document.getElementById("extraList").value = (CONTENT.extra || []).join("\n");
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", login);
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+    document.getElementById("adminPass").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+
+    document.getElementById("saveSite").addEventListener("click", async () => {
+        CONTENT.site = {
+            heroTitle: document.getElementById("heroTitle").value,
+            heroSubtitle: document.getElementById("heroSubtitle").value,
+            ctaTitle: document.getElementById("ctaTitle").value,
+            ctaText: document.getElementById("ctaText").value,
+            aboutCgTitle: document.getElementById("aboutCgTitle").value,
+            aboutCgText: document.getElementById("aboutCgText").value,
+            stats: {
+                students: document.getElementById("statStudents").value,
+                courses: document.getElementById("statCourses").value,
+                mentors: document.getElementById("statMentors").value,
+                placement: document.getElementById("statPlacement").value
+            }
+        };
+        const r = await api("/api/admin/content", { method: "PUT", body: JSON.stringify(CONTENT) });
+        document.getElementById("siteMsg").style.display = r.ok ? "inline" : "none";
+    });
+
+    document.getElementById("saveCourses").addEventListener("click", async () => {
+        const rows = document.querySelectorAll("#courseEditor .row");
+        rows.forEach(row => {
+            const i = row.dataset.i;
+            const get = f => row.querySelector(`[data-f="${f}"]`).value;
+            CONTENT.flagship[i] = {
+                ...CONTENT.flagship[i],
+                name: get("name"),
+                cat: get("cat"),
+                fee: Number(get("fee")),
+                rating: get("rating"),
+                desc: get("desc")
+            };
+        });
+        const r = await api("/api/admin/content", { method: "PUT", body: JSON.stringify(CONTENT) });
+        document.getElementById("courseMsg").style.display = r.ok ? "inline" : "none";
+    });
+
+    document.getElementById("saveList").addEventListener("click", async () => {
+        const lines = document.getElementById("extraList").value.split("\n").map(x => x.trim()).filter(Boolean);
+        CONTENT.extra = lines;
+        const r = await api("/api/admin/content", { method: "PUT", body: JSON.stringify(CONTENT) });
+        document.getElementById("listMsg").style.display = r.ok ? "inline" : "none";
+    });
+
+    // ---- Certification ----
+    async function loadCerts() {
+        const list = await api("/api/admin/certificates");
+        document.getElementById("certBody").innerHTML = list.map(c => `
+            <tr>
+                <td>${c.student}</td><td>${c.course}</td><td>${c.date}</td>
+                <td><a href="certificate.html?id=${c.id}" target="_blank">View</a></td>
+                <td><button class="btn btn-sm btn-danger" onclick="delColl('certificates','${c.id}').then(loadCerts)">Delete</button></td>
+            </tr>`).join("") || `<tr><td colspan="5" class="text-muted">No certificates yet.</td></tr>`;
+    }
+    document.getElementById("issueCert").addEventListener("click", async () => {
+        const body = { student: certStudent.value, course: certCourse.value, date: certDate.value };
+        if (!body.student || !body.course) return alert("Enter student and course");
+        const r = await api("/api/admin/certificates", { method: "POST", body: JSON.stringify(body) });
+        if (r.ok) { certMsg.style.display = "inline"; loadCerts(); certStudent.value = certCourse.value = certDate.value = ""; }
+    });
+
+    // ---- Leave Management ----
+    async function loadLeaves() {
+        const list = await api("/api/admin/leaves");
+        document.getElementById("leaveBody").innerHTML = list.map(l => `
+            <tr>
+                <td>${l.student}</td><td>${l.from}</td><td>${l.to}</td><td>${l.reason}</td><td>${l.status}</td>
+                <td><button class="btn btn-sm btn-danger" onclick="delColl('leaves','${l.id}').then(loadLeaves)">Delete</button></td>
+            </tr>`).join("") || `<tr><td colspan="6" class="text-muted">No leave records yet.</td></tr>`;
+    }
+    document.getElementById("addLeave").addEventListener("click", async () => {
+        const body = { student: leaveStudent.value, from: leaveFrom.value, to: leaveTo.value, reason: leaveReason.value, status: leaveStatus.value };
+        if (!body.student) return alert("Enter name");
+        const r = await api("/api/admin/leaves", { method: "POST", body: JSON.stringify(body) });
+        if (r.ok) { leaveMsg.style.display = "inline"; loadLeaves(); leaveStudent.value = leaveFrom.value = leaveTo.value = leaveReason.value = ""; }
+    });
+
+    // ---- Fee Receipts ----
+    async function loadReceipts() {
+        const list = await api("/api/admin/receipts");
+        document.getElementById("rcptBody").innerHTML = list.map(r => `
+            <tr>
+                <td>${r.id}</td><td>${r.student}</td><td>${r.course}</td><td>₹${Number(r.amount).toLocaleString("en-IN")}</td>
+                <td><a href="receipt.html?id=${r.id}" target="_blank">View</a></td>
+                <td><button class="btn btn-sm btn-danger" onclick="delColl('receipts','${r.id}').then(loadReceipts)">Delete</button></td>
+            </tr>`).join("") || `<tr><td colspan="6" class="text-muted">No receipts yet.</td></tr>`;
+    }
+    document.getElementById("genReceipt").addEventListener("click", async () => {
+        const body = { student: rcptStudent.value, course: rcptCourse.value, amount: Number(rcptAmount.value), mode: rcptMode.value, txn: rcptTxn.value, date: rcptDate.value };
+        if (!body.student || !body.amount) return alert("Enter student and amount");
+        const r = await api("/api/admin/receipts", { method: "POST", body: JSON.stringify(body) });
+        if (r.ok) { rcptMsg.style.display = "inline"; loadReceipts(); rcptStudent.value = rcptCourse.value = rcptAmount.value = rcptMode.value = rcptTxn.value = rcptDate.value = ""; }
+    });
+
+    // Auto-login if token exists
+    if (TOKEN) {
+        api("/api/admin/content").then(d => {
+            if (d.flagship) showDash();
+            else document.getElementById("loginWrap").style.display = "block";
+        });
+    } else {
+        document.getElementById("loginWrap").style.display = "block";
+    }
+</script>
+
+</body>
+</html>

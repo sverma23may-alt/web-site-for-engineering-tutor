@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Engineering Tutor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+
+                <span class="logo-circle">ET</span>
+
+                <span class="logo-text">Engineering Tutor</span>
+
+            </a>
+
+            <button class="navbar-toggler bg-light"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbar">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbar">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle" href="courses.html" data-bs-toggle="dropdown">Courses</a>
+
+                        <ul class="dropdown-menu dropdown-menu-wide">
+
+                            <li class="drop-head">Flagship Programs</li>
+
+                            <li><a class="dropdown-item" href="python-course.html"><i class="bi bi-code-slash"></i> Python Programming</a></li>
+
+                            <li><a class="dropdown-item" href="java-course.html"><i class="bi bi-cup-hot"></i> Java Full Stack</a></li>
+
+                            <li><a class="dropdown-item" href="mern-course.html"><i class="bi bi-layers"></i> MERN Stack</a></li>
+
+                            <li><a class="dropdown-item" href="ai-course.html"><i class="bi bi-cpu"></i> Artificial Intelligence</a></li>
+
+                            <li><a class="dropdown-item" href="ml-course.html"><i class="bi bi-graph-up-arrow"></i> Machine Learning</a></li>
+
+                            <li><a class="dropdown-item" href="cyber-course.html"><i class="bi bi-shield-lock"></i> Cyber Security</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li><a class="dropdown-item dropdown-view-all" href="courses.html"><i class="bi bi-grid-3x3-gap-fill"></i> View All 120+ Courses</a></li>
+
+                        </ul>
+
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="enroll.html">Enroll</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+                </ul>
+
+                <a href="admin.html" class="btn btn-outline-light px-3 me-2">Admin</a>
+
+                    <a href="login.html" class="btn btn-outline-light px-3 me-2">Login</a>
+
+                <a href="signup.html" class="btn btn-light px-3 me-2">Sign Up</a>
+
+                <a href="enroll.html" class="btn btn-warning px-4">Enroll Now</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= CHECKOUT ================= -->
+
+    <section class="container py-5">
+
+        <h2 class="text-center mb-5">Checkout</h2>
+
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+
+                <div class="checkout-card">
+
+                    <h4>Order Summary</h4>
+
+                    <div class="checkout-summary">
+
+                        <div>
+
+                            <h5 id="courseName">Course</h5>
+
+                            <p class="text-muted mb-0">Live classes, projects, certificate and mentor support.</p>
+
+                        </div>
+
+                        <div class="checkout-fee" id="courseFee">₹0</div>
+
+                    </div>
+
+                    <hr>
+
+                    <form id="paymentForm">
+
+                        <h4 class="mb-4">Payment Details</h4>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">Full Name</label>
+
+                            <input type="text" class="form-control" placeholder="Enter your name" required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">Email</label>
+
+                            <input type="email" class="form-control" placeholder="Enter your email" required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">Phone</label>
+
+                            <input type="text" class="form-control" placeholder="Enter your phone" required>
+
+                        </div>
+
+                        <div class="alert alert-light border d-flex align-items-center gap-2 mb-4">
+                            <i class="bi bi-shield-lock-fill text-primary fs-4"></i>
+                            <span>Card / UPI / net-banking details are collected securely inside the Razorpay window after you click Pay.</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-lg" id="payBtn">
+
+                            Pay <span id="payAmount">₹0</span>
+
+                        </button>
+
+                        <p class="checkout-note" id="payNote">Secured by Razorpay. Do not enter real card details in demo mode.</p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="checkout-side">
+
+                    <h5>Why Enroll?</h5>
+
+                    <ul class="checkout-benefits">
+
+                        <li><i class="bi bi-check-circle-fill"></i> Live + recorded classes</li>
+
+                        <li><i class="bi bi-check-circle-fill"></i> Hands-on projects</li>
+
+                        <li><i class="bi bi-check-circle-fill"></i> Doubt support</li>
+
+                        <li><i class="bi bi-check-circle-fill"></i> Course certificate</li>
+
+                        <li><i class="bi bi-check-circle-fill"></i> Interview preparation</li>
+
+                    </ul>
+
+                    <a href="enroll.html" class="btn btn-outline-secondary w-100 mt-3">
+
+                        <i class="bi bi-arrow-left"></i> Back to Courses
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SUCCESS MODAL ================= -->
+
+    <div class="modal fade" id="successModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content text-center">
+
+                <div class="modal-body p-5">
+
+                    <div class="success-icon">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                    </div>
+
+                    <h3>Payment Successful</h3>
+
+                    <p id="successText">Your enrollment is confirmed.</p>
+
+                    <a href="index.html" class="btn btn-warning mt-3">Go to Home</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <h4>Engineering Tutor</h4>
+
+                    <p>Learn programming, data science, AI, machine learning, and web development with practical training and expert guidance.</p>
+
+                    <div class="social-icons">
+
+                        <i class="bi bi-facebook"></i>
+
+                        <i class="bi bi-instagram"></i>
+
+                        <i class="bi bi-youtube"></i>
+
+                        <i class="bi bi-linkedin"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h5>Quick Links</h5>
+
+                    <ul class="footer-links">
+
+                        <li><a href="index.html">Home</a></li>
+
+                        <li><a href="about.html">About</a></li>
+
+                        <li><a href="enroll.html">Enroll</a></li>
+
+                        <li><a href="contact.html">Contact</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Popular Courses</h5>
+
+                    <ul class="footer-links">
+
+                        <li><a href="python-course.html">Python Programming</a></li>
+
+                        <li><a href="java-course.html">Java Full Stack</a></li>
+
+                        <li><a href="mern-course.html">MERN Stack</a></li>
+
+                        <li><a href="ai-course.html">AI & Machine Learning</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Contact Us</h5>
+
+                    <ul class="footer-contact">
+
+                        <li><i class="bi bi-geo-alt-fill"></i> Delhi, India</li>
+
+                        <li><i class="bi bi-telephone-fill"></i> +91 98765 43210</li>
+
+                        <li><i class="bi bi-envelope-fill"></i> info@engineeringtutor.com</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footer-bottom">
+
+                <p>© 2026 Engineering Tutor. All Rights Reserved.</p>
+
+                <p>Designed for demo purpose.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+
+        const params = new URLSearchParams(window.location.search);
+        const course = params.get("course") || "Course";
+        const fee = Number(params.get("fee") || "0");
+
+        document.getElementById("courseName").textContent = course;
+        document.getElementById("courseFee").textContent = "₹" + fee.toLocaleString("en-IN");
+        document.getElementById("payAmount").textContent = "₹" + fee.toLocaleString("en-IN");
+
+        const form = document.getElementById("paymentForm");
+
+        form.addEventListener("submit", async function (e) {
+
+            e.preventDefault();
+
+            const name = form.querySelector('input[placeholder="Enter your name"]').value.trim();
+            const email = form.querySelector('input[placeholder="Enter your email"]').value.trim();
+            const phone = form.querySelector('input[placeholder="Enter your phone"]').value.trim();
+
+            // Try the real Razorpay flow through the backend.
+            try {
+
+                const cfg = await fetch("/api/config").then(r => r.json());
+
+                if (!cfg.keyId || !cfg.keyId.startsWith("rzp_") || cfg.keyId.includes("YourKeyIdHere")) {
+                    throw new Error("Razorpay key not configured");
+                }
+
+                const order = await fetch("/api/order", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ amount: fee, course })
+                }).then(r => r.json());
+
+                if (!order.id) throw new Error("Order not created");
+
+                const options = {
+                    key: cfg.keyId,
+                    amount: order.amount,
+                    currency: order.currency,
+                    name: "Engineering Tutor",
+                    description: course,
+                    order_id: order.id,
+                    prefill: { name, email, contact: phone },
+                    handler: function (response) {
+                        verifyAndFinish(response);
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            document.getElementById("payBtn").disabled = false;
+                            document.getElementById("payBtn").innerHTML = 'Pay <span id="payAmount">₹' + fee.toLocaleString("en-IN") + '</span>';
+                        }
+                    }
+                };
+
+                document.getElementById("payBtn").disabled = true;
+                document.getElementById("payBtn").textContent = "Redirecting to Razorpay...";
+
+                const rzp = new Razorpay(options);
+                rzp.open();
+
+            } catch (err) {
+                // Demo fallback: server not running / keys not set.
+                console.warn("Falling back to demo mode:", err.message);
+                document.getElementById("successText").textContent =
+                    "Demo mode: your enrollment in " + course + " is confirmed (no real charge).";
+                new bootstrap.Modal(document.getElementById("successModal")).show();
+            }
+
+        });
+
+        async function verifyAndFinish(response) {
+
+            try {
+                const result = await fetch("/api/verify", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_signature: response.razorpay_signature
+                    })
+                }).then(r => r.json());
+
+                if (result.ok) {
+                    document.getElementById("successText").innerHTML =
+                        "Payment ID: <b>" + response.razorpay_payment_id + "</b><br>" +
+                        "Your enrollment in " + course + " is confirmed.";
+                } else {
+                    document.getElementById("successText").textContent =
+                        "Payment verification failed. Please contact support.";
+                }
+            } catch (e) {
+                document.getElementById("successText").textContent =
+                    "Enrollment confirmed (verification skipped in demo).";
+            }
+
+            new bootstrap.Modal(document.getElementById("successModal")).show();
+        }
+
+    </script>
+
+</body>
+
+</html>

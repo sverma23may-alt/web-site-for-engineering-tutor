@@ -1,0 +1,1559 @@
+/* ==========================
+   GOOGLE FONT
+========================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f8f9fa;
+    color:#222;
+    overflow-x:hidden;
+}
+
+/* ==========================
+   LINKS
+========================== */
+
+a{
+    text-decoration:none;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.custom-navbar{
+    background:#0d1b2a;
+    padding:15px 0;
+    transition:.4s;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+.logo-circle{
+    width:45px;
+    height:45px;
+    background:#ffc107;
+    color:#000;
+    border-radius:50%;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    margin-right:10px;
+}
+
+.logo-text{
+    color:#fff;
+    font-size:24px;
+    font-weight:700;
+}
+
+.navbar-brand{
+    display:flex;
+    align-items:center;
+}
+
+.navbar-nav .nav-link{
+    color:#fff;
+    margin:0 10px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.navbar-nav .nav-link:hover{
+    color:#ffc107;
+}
+
+.navbar-nav .active{
+    color:#ffc107!important;
+}
+
+.dropdown-menu{
+    border:none;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.dropdown-item{
+    padding:10px 20px;
+}
+
+.dropdown-item:hover{
+    background:#ffc107;
+    color:#000;
+}
+
+.dropdown-menu-wide{
+    min-width:280px;
+    padding:10px;
+}
+
+.drop-head{
+    padding:6px 20px;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    color:#0d6efd;
+}
+
+.dropdown-item i{
+    margin-right:8px;
+    color:#0d6efd;
+}
+
+.dropdown-view-all{
+    font-weight:700;
+    color:#0d1b2a;
+}
+
+.navbar-nav .nav-link.dropdown-toggle::after{
+    margin-left:6px;
+    vertical-align:middle;
+}
+
+.custom-navbar .navbar-toggler:focus{
+    box-shadow:none;
+}
+
+@media (min-width:992px){
+    .navbar-nav .dropdown:hover .dropdown-menu{
+        display:block;
+        margin-top:0;
+    }
+}
+
+.btn-warning{
+    border-radius:50px;
+    padding:10px 25px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-warning:hover{
+    transform:translateY(-2px);
+}
+
+/* ==========================
+   HERO
+========================== */
+
+#heroSlider{
+    position:relative;
+}
+
+.hero-img{
+    height:90vh;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.60);
+}
+
+.carousel-caption{
+    bottom:20%;
+    left:10%;
+    right:auto;
+    text-align:left;
+    max-width:650px;
+}
+
+.carousel-caption h1{
+    font-size:65px;
+    font-weight:800;
+    color:#fff;
+    line-height:1.2;
+    animation:fadeUp 1s;
+}
+
+.carousel-caption p{
+    font-size:22px;
+    color:#eee;
+    margin:25px 0;
+    animation:fadeUp 1.3s;
+}
+
+.carousel-caption .btn{
+    animation:fadeUp 1.6s;
+}
+
+/* ==========================
+   SEARCH BOX
+========================== */
+
+.search-box{
+    background:#fff;
+    margin-top:-50px;
+    padding:20px;
+    border-radius:60px;
+    display:flex;
+    gap:15px;
+    position:relative;
+    z-index:10;
+}
+
+.search-box input{
+    border:none;
+    box-shadow:none;
+    font-size:18px;
+}
+
+.search-box input:focus{
+    box-shadow:none;
+}
+
+.search-box button{
+    padding:12px 35px;
+    border-radius:40px;
+}
+
+/* ==========================
+   STATS
+========================== */
+
+.stats-section{
+    padding:80px 0;
+}
+
+.stats-section h2{
+    font-size:45px;
+    color:#0d6efd;
+    font-weight:700;
+}
+
+.stats-section p{
+    font-size:18px;
+    color:#666;
+}
+
+.row.text-center h2{
+    color:#0d6efd;
+    font-size:45px;
+    font-weight:700;
+}
+
+.row.text-center p{
+    font-size:18px;
+    color:#666;
+}
+
+/* ==========================
+   COMMON SECTION TITLE
+========================== */
+
+section h2{
+    font-size:42px;
+    font-weight:700;
+    color:#222;
+}
+
+section{
+    padding:70px 0;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn-primary{
+    border-radius:40px;
+    padding:12px 35px;
+    font-weight:600;
+}
+
+.btn-lg{
+    padding:14px 35px;
+}
+
+/* ==========================
+   ANIMATIONS
+========================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#ddd;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#0d6efd;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#084298;
+}
+
+/* =====================================
+   COURSE CATEGORY SECTION
+===================================== */
+
+.category-card{
+    background:#fff;
+    padding:40px 20px;
+    text-align:center;
+    border-radius:20px;
+    transition:.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    cursor:pointer;
+}
+
+.category-card:hover{
+    transform:translateY(-12px);
+    background:#0d6efd;
+    color:#fff;
+}
+
+.category-card i{
+    font-size:60px;
+    color:#0d6efd;
+    margin-bottom:20px;
+    transition:.4s;
+}
+
+.category-card:hover i{
+    color:#ffc107;
+    transform:rotate(10deg) scale(1.1);
+}
+
+.category-card h4{
+    font-weight:600;
+    margin-top:10px;
+}
+
+/* =====================================
+   COURSE CARD
+===================================== */
+
+.course-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.course-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.course-card img{
+    height:230px;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.course-card:hover img{
+    transform:scale(1.08);
+}
+
+.course-card h4{
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.course-card p{
+    color:#666;
+    margin-bottom:20px;
+}
+
+/* =====================================
+   WHY CHOOSE US
+===================================== */
+
+.why-section{
+    background:#fff;
+}
+
+.why-section img{
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.why-section ul{
+    list-style:none;
+    padding-left:0;
+    margin-top:30px;
+}
+
+.why-section li{
+    font-size:18px;
+    margin-bottom:18px;
+    padding-left:35px;
+    position:relative;
+}
+
+.why-section li::before{
+    content:"✔";
+    color:#28a745;
+    position:absolute;
+    left:0;
+    font-weight:bold;
+}
+
+/* =====================================
+   TESTIMONIALS
+===================================== */
+
+.testimonials-section{
+    background:#f8f9fa;
+}
+
+.testimonial-card{
+    background:#fff;
+    border-radius:20px;
+    padding:35px 28px;
+    height:100%;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.4s;
+    position:relative;
+    text-align:center;
+}
+
+.testimonial-card::before{
+    content:"\201C";
+    position:absolute;
+    top:10px;
+    right:25px;
+    font-size:80px;
+    color:rgba(13,110,253,.12);
+    font-family:serif;
+    line-height:1;
+}
+
+.testimonial-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.testimonial-img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:0 auto 18px;
+    border:4px solid #ffc107;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.testimonial-stars{
+    color:#ffc107;
+    margin-bottom:18px;
+}
+
+.testimonial-card p{
+    color:#555;
+    font-size:16px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.testimonial-card h5{
+    font-weight:700;
+    margin-bottom:5px;
+    color:#0d1b2a;
+}
+
+.testimonial-card span{
+    color:#0d6efd;
+    font-weight:500;
+}
+
+/* =====================================
+   CTA SECTION
+===================================== */
+
+.cta-section{
+    background:linear-gradient(135deg,#0d6efd,#003f88);
+    color:#fff;
+    padding:90px 0;
+}
+
+.cta-section h2{
+    font-size:50px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.cta-section p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer{
+    background:#0d1b2a;
+    color:#fff;
+    padding:70px 0 25px;
+}
+
+.footer h4{
+    font-size:32px;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:18px;
+}
+
+.footer h5{
+    color:#ffc107;
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:22px;
+}
+
+.footer p{
+    color:#ccc;
+    line-height:1.8;
+}
+
+.footer hr{
+    border-color:#444;
+    margin:40px 0 25px;
+}
+
+.footer-links,
+.footer-contact{
+    list-style:none;
+    padding-left:0;
+    margin:0;
+}
+
+.footer-links li,
+.footer-contact li{
+    margin-bottom:12px;
+    color:#ccc;
+}
+
+.footer-links a{
+    color:#ccc;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:#ffc107;
+    padding-left:6px;
+}
+
+.footer-contact i{
+    color:#ffc107;
+    margin-right:10px;
+}
+
+.social-icons{
+    margin:25px 0;
+}
+
+.social-icons i{
+    width:50px;
+    height:50px;
+    background:#1b263b;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    margin:0 10px;
+    font-size:22px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.social-icons i:hover{
+    background:#ffc107;
+    color:#000;
+    transform:translateY(-8px);
+}
+
+.footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-bottom p{
+    margin:0;
+}
+
+/* =====================================
+   COURSE DETAIL PAGE
+===================================== */
+
+.course-hero{
+    min-height:720px;
+    background:url('https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+    position:relative;
+    display:flex;
+    align-items:center;
+    color:#fff;
+    padding:100px 0;
+}
+
+.course-hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,rgba(8,19,31,.94),rgba(8,19,31,.74),rgba(8,19,31,.52));
+}
+
+.course-hero .container{
+    position:relative;
+    z-index:2;
+}
+
+.course-badge{
+    background:#ffc107;
+    color:#000;
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:50px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.course-hero h1{
+    font-size:64px;
+    font-weight:800;
+    line-height:1.1;
+    margin-bottom:22px;
+}
+
+.course-hero p{
+    color:#e9ecef;
+    font-size:20px;
+    line-height:1.8;
+    max-width:720px;
+}
+
+.course-hero-info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin:30px 0;
+}
+
+.course-hero-info span{
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:50px;
+    padding:10px 16px;
+    color:#fff;
+}
+
+.course-hero-info i{
+    color:#ffc107;
+    margin-right:8px;
+}
+
+.course-hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.course-price-card,
+.course-detail-card,
+.teacher-card,
+.syllabus-card,
+.course-feedback-card{
+    background:#fff;
+    border-radius:24px;
+    box-shadow:0 18px 45px rgba(0,0,0,.12);
+}
+
+.course-price-card{
+    padding:35px;
+    color:#222;
+}
+
+.course-price-card h3{
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.course-price{
+    font-size:48px;
+    color:#0d6efd;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.course-price-card ul{
+    list-style:none;
+    padding-left:0;
+    margin:25px 0;
+}
+
+.course-price-card li{
+    margin-bottom:14px;
+    font-weight:500;
+}
+
+.course-price-card i{
+    color:#28a745;
+    margin-right:8px;
+}
+
+.course-detail-card{
+    padding:40px;
+}
+
+.course-detail-card h2,
+.syllabus-section h2,
+.course-feedback-section h2{
+    font-weight:800;
+}
+
+.course-detail-card p{
+    color:#555;
+    line-height:1.9;
+}
+
+.course-feature-box{
+    background:#f8f9fa;
+    border-radius:18px;
+    padding:25px;
+    height:100%;
+    text-align:center;
+}
+
+.course-feature-box i{
+    color:#0d6efd;
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.course-feature-box h5{
+    font-weight:700;
+}
+
+.teacher-card{
+    padding:30px;
+    text-align:center;
+}
+
+.teacher-card img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:50%;
+    margin:0 auto 20px;
+    border:5px solid #ffc107;
+}
+
+.teacher-card h3{
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.teacher-card span{
+    color:#0d6efd;
+    font-weight:600;
+}
+
+.teacher-card p{
+    color:#555;
+    margin:20px 0;
+    line-height:1.8;
+}
+
+.teacher-stats{
+    background:#f8f9fa;
+    border-radius:16px;
+    padding:16px;
+}
+
+.teacher-stats strong{
+    display:block;
+    font-size:34px;
+    color:#0d6efd;
+}
+
+.teacher-stats i{
+    color:#ffc107;
+}
+
+.syllabus-section,
+.course-feedback-section{
+    background:#eef5ff;
+}
+
+.syllabus-card{
+    padding:30px;
+    height:100%;
+    transition:.4s;
+}
+
+.syllabus-card:hover{
+    transform:translateY(-8px);
+}
+
+.syllabus-card span{
+    color:#0d6efd;
+    font-weight:700;
+}
+
+.syllabus-card h4{
+    font-weight:800;
+    margin:10px 0 18px;
+}
+
+.syllabus-card ul{
+    margin:0;
+    padding-left:18px;
+    color:#555;
+}
+
+.syllabus-card li{
+    margin-bottom:10px;
+}
+
+.register-box{
+    background:linear-gradient(135deg,#0d1b2a,#0d6efd);
+    color:#fff;
+    border-radius:28px;
+    padding:45px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+    box-shadow:0 18px 45px rgba(0,0,0,.15);
+}
+
+.register-box h2{
+    color:#fff;
+    margin-bottom:10px;
+}
+
+.register-box p{
+    color:#e9ecef;
+    margin:0;
+}
+
+.course-feedback-card{
+    padding:32px;
+    text-align:center;
+    height:100%;
+    transition:.4s;
+}
+
+.course-feedback-card:hover{
+    transform:translateY(-10px);
+}
+
+.course-feedback-card img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:0 auto 18px;
+    border:4px solid #ffc107;
+}
+
+.course-feedback-card p{
+    color:#555;
+    line-height:1.8;
+}
+
+.course-feedback-card h5{
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.course-feedback-card span{
+    color:#0d6efd;
+    font-weight:600;
+}
+
+/* =====================================
+   IMAGE EFFECTS
+===================================== */
+
+img{
+    transition:.4s;
+}
+
+img:hover{
+    opacity:.96;
+}
+
+/* =====================================
+   BUTTON HOVER
+===================================== */
+
+.btn{
+    transition:.35s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* =====================================
+   SHADOW
+===================================== */
+
+.shadow-lg{
+    box-shadow:0 20px 40px rgba(0,0,0,.15)!important;
+}
+
+/* =====================================
+   SPACING
+===================================== */
+
+.py-5{
+    padding-top:80px!important;
+    padding-bottom:80px!important;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:1200px){
+
+.carousel-caption h1{
+
+font-size:55px;
+
+}
+
+}
+
+@media(max-width:992px){
+
+.hero-img{
+
+height:75vh;
+
+}
+
+.carousel-caption{
+
+left:8%;
+bottom:15%;
+
+}
+
+.carousel-caption h1{
+
+font-size:42px;
+
+}
+
+.carousel-caption p{
+
+font-size:18px;
+
+}
+
+.logo-text{
+
+font-size:20px;
+
+}
+
+.search-box{
+
+flex-direction:column;
+border-radius:20px;
+
+}
+
+.search-box button{
+
+width:100%;
+
+}
+
+.course-hero{
+
+min-height:auto;
+padding:80px 0;
+
+}
+
+.course-hero h1{
+
+font-size:46px;
+
+}
+
+.register-box{
+
+flex-direction:column;
+text-align:center;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero-img{
+
+height:70vh;
+
+}
+
+.carousel-caption{
+
+left:5%;
+right:5%;
+text-align:center;
+
+}
+
+.carousel-caption h1{
+
+font-size:34px;
+
+}
+
+.carousel-caption p{
+
+font-size:16px;
+
+}
+
+.category-card{
+
+margin-bottom:20px;
+
+}
+
+.course-card{
+
+margin-bottom:30px;
+
+}
+
+.cta-section h2{
+
+font-size:36px;
+
+}
+
+.footer{
+
+text-align:center;
+
+}
+
+.course-hero h1{
+
+font-size:38px;
+
+}
+
+.course-hero p{
+
+font-size:17px;
+
+}
+
+.course-price-card,
+.course-detail-card,
+.teacher-card,
+.syllabus-card,
+.course-feedback-card{
+
+border-radius:18px;
+
+}
+
+.course-detail-card,
+.course-price-card,
+.register-box{
+
+padding:28px;
+
+}
+
+.footer-bottom{
+
+justify-content:center;
+text-align:center;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.hero-img{
+
+height:60vh;
+
+}
+
+.carousel-caption{
+
+bottom:12%;
+
+}
+
+.carousel-caption h1{
+
+font-size:28px;
+
+}
+
+.carousel-caption p{
+
+font-size:15px;
+
+}
+
+.btn-lg{
+
+padding:10px 25px;
+
+font-size:15px;
+
+}
+
+.logo-circle{
+
+width:40px;
+height:40px;
+
+}
+
+.logo-text{
+
+font-size:18px;
+
+}
+
+.row.text-center h2{
+
+font-size:30px;
+
+}
+
+section h2{
+
+font-size:30px;
+
+}
+
+.social-icons i{
+
+width:42px;
+height:42px;
+font-size:18px;
+
+}
+
+.course-hero{
+
+padding:60px 0;
+
+}
+
+.course-hero h1{
+
+font-size:32px;
+
+}
+
+.course-hero-info{
+
+gap:10px;
+
+}
+
+.course-hero-info span,
+.course-hero-buttons .btn{
+
+width:100%;
+text-align:center;
+
+}
+
+.course-price{
+
+font-size:38px;
+
+}
+
+.teacher-card img{
+
+width:120px;
+height:120px;
+
+}
+
+}
+
+/* =====================================
+   SMOOTH TRANSITIONS
+===================================== */
+
+*{
+    transition:all .3s ease;
+}
+
+/* =====================================
+   ENROLL LIST PAGE
+===================================== */
+
+.enroll-hero{
+    background:linear-gradient(135deg,#0d1b2a,#0d6efd);
+    color:#fff;
+    padding:70px 0;
+    text-align:center;
+}
+
+.enroll-hero h1{
+    font-size:48px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.enroll-hero p{
+    color:#e9ecef;
+    font-size:19px;
+    max-width:700px;
+    margin:0 auto;
+}
+
+.enroll-card{
+    background:#fff;
+    border-radius:22px;
+    padding:30px;
+    height:100%;
+    box-shadow:0 16px 40px rgba(0,0,0,.10);
+    transition:.4s;
+}
+
+.enroll-card:hover{
+    transform:translateY(-10px);
+}
+
+.enroll-tag{
+    background:#eaf2ff;
+    color:#0d6efd;
+    font-weight:600;
+    padding:7px 14px;
+    border-radius:50px;
+    font-size:13px;
+}
+
+.enroll-card h3{
+    font-weight:800;
+    margin:18px 0 12px;
+}
+
+.enroll-short{
+    color:#666;
+    line-height:1.7;
+    min-height:72px;
+}
+
+.enroll-meta{
+    list-style:none;
+    padding-left:0;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    color:#555;
+    margin-bottom:20px;
+}
+
+.enroll-meta i{
+    color:#ffc107;
+    margin-right:6px;
+}
+
+.enroll-price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid #eee;
+    padding-top:20px;
+}
+
+.enroll-price{
+    font-size:30px;
+    font-weight:800;
+    color:#0d6efd;
+}
+
+/* =====================================
+   CHECKOUT PAGE
+===================================== */
+
+.checkout-card,
+.checkout-side{
+    background:#fff;
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 16px 40px rgba(0,0,0,.10);
+}
+
+.checkout-summary{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.checkout-summary h5{
+    font-weight:800;
+}
+
+.checkout-fee{
+    font-size:32px;
+    font-weight:800;
+    color:#0d6efd;
+}
+
+.checkout-side h5{
+    font-weight:800;
+    margin-bottom:18px;
+}
+
+.checkout-benefits{
+    list-style:none;
+    padding-left:0;
+}
+
+.checkout-benefits li{
+    margin-bottom:14px;
+    color:#555;
+}
+
+.checkout-benefits i{
+    color:#28a745;
+    margin-right:10px;
+}
+
+.checkout-note{
+    color:#999;
+    font-size:13px;
+    text-align:center;
+    margin-top:15px;
+}
+
+.success-icon{
+    font-size:70px;
+    color:#28a745;
+    margin-bottom:15px;
+}
+
+.success-icon + h3{
+    font-weight:800;
+}
+
+/* =====================================
+   COURSES CATALOG + VALUE/TEAM CARDS
+===================================== */
+
+.page-search{
+    max-width:600px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.value-card,
+.service-card{
+    background:#fff;
+    border-radius:18px;
+    padding:30px 25px;
+    height:100%;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.value-card:hover,
+.service-card:hover{
+    transform:translateY(-8px);
+}
+
+.value-card i,
+.service-card i{
+    font-size:42px;
+    color:#0d6efd;
+    margin-bottom:15px;
+    display:inline-block;
+}
+
+.why-card{
+    background:#fff;
+    border-radius:18px;
+    padding:28px 26px;
+    height:100%;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.4s;
+    border-top:4px solid #0d6efd;
+}
+
+.why-card:hover{
+    transform:translateY(-8px);
+}
+
+.why-card i{
+    font-size:38px;
+    color:#0d6efd;
+    margin-bottom:14px;
+    display:inline-block;
+}
+
+.why-card h5{
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.why-card p{
+    color:#666;
+    margin-bottom:0;
+    line-height:1.6;
+}
+
+.about-cg-section{
+    background:#f6f9ff;
+}
+
+.about-cg-img{
+    box-shadow:0 16px 40px rgba(0,0,0,.12);
+}
+
+.about-cg-stat{
+    color:#0d6efd;
+    font-weight:800;
+    font-size:30px;
+    margin-bottom:0;
+}
+
+.value-card h5,
+.service-card h4{
+    font-weight:700;
+}
+
+.process-step{
+    background:#f3f7ff;
+    border-radius:18px;
+    padding:30px 20px;
+    height:100%;
+}
+
+.step-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    background:#0d6efd;
+    color:#fff;
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+/* =====================================
+   CONTACT
+===================================== */
+
+.contact-form-card,
+.contact-info-card{
+    background:#fff;
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 16px 40px rgba(0,0,0,.10);
+    height:100%;
+}
+
+/* =====================================
+   AUTH (LOGIN / SIGNUP)
+===================================== */
+
+.auth-section{
+    background:linear-gradient(135deg,#eef3fb,#f8fbff);
+    min-height:calc(100vh - 70px);
+    display:flex;
+    align-items:center;
+    padding:60px 0;
+}
+
+.auth-card{
+    background:#fff;
+    border-radius:22px;
+    padding:40px;
+    box-shadow:0 16px 40px rgba(0,0,0,.10);
+}
+
+.auth-section .btn-outline-light,
+.auth-section .btn-light{
+    font-weight:600;
+}

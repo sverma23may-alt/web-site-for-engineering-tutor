@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Courses - Engineering Tutor</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+
+                <span class="logo-circle">ET</span>
+
+                <span class="logo-text">
+                    Engineering Tutor
+                </span>
+
+            </a>
+
+            <button class="navbar-toggler bg-light"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbar">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                id="navbar">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                            href="index.html">
+                            Home
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                            href="about.html">
+                            About
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle active"
+                            href="courses.html"
+                            data-bs-toggle="dropdown">
+
+                            Courses
+
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-wide">
+
+                            <li class="drop-head">Flagship Programs</li>
+
+                            <li><a class="dropdown-item" href="python-course.html"><i class="bi bi-code-slash"></i> Python Programming</a></li>
+
+                            <li><a class="dropdown-item" href="java-course.html"><i class="bi bi-cup-hot"></i> Java Full Stack</a></li>
+
+                            <li><a class="dropdown-item" href="mern-course.html"><i class="bi bi-layers"></i> MERN Stack</a></li>
+
+                            <li><a class="dropdown-item" href="ai-course.html"><i class="bi bi-cpu"></i> Artificial Intelligence</a></li>
+
+                            <li><a class="dropdown-item" href="ml-course.html"><i class="bi bi-graph-up-arrow"></i> Machine Learning</a></li>
+
+                            <li><a class="dropdown-item" href="cyber-course.html"><i class="bi bi-shield-lock"></i> Cyber Security</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li><a class="dropdown-item dropdown-view-all" href="courses.html"><i class="bi bi-grid-3x3-gap-fill"></i> View All 120+ Courses</a></li>
+
+                        </ul>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                            href="services.html">
+                            Services
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                            href="contact.html">
+                            Contact
+                        </a>
+
+                    </li>
+
+                </ul>
+
+                <a href="admin.html" class="btn btn-outline-light px-3 me-2">Admin</a>
+
+                    <a href="login.html" class="btn btn-outline-light px-3 me-2">Login</a>
+
+                    <a href="signup.html" class="btn btn-light px-3 me-2">Sign Up</a>
+
+                    <a href="enroll.html" class="btn btn-warning px-4">
+
+                    Enroll Now
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <section class="course-hero">
+
+        <div class="container text-center">
+
+            <h1>Explore All Courses</h1>
+            <p>Choose from job-ready programs in programming, AI, data science and more.</p>
+
+            <div class="search-box page-search shadow-lg mt-4">
+
+                <input type="text"
+                    id="courseSearch"
+                    class="form-control"
+                    placeholder="Search courses by name...">
+
+                <button class="btn btn-primary" onclick="filterCourses()">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= COURSE GRID ================= -->
+
+    <section class="container py-5">
+
+        <div class="row g-4" id="courseGrid"></div>
+
+        <p id="noResult" class="text-center text-muted mt-4" style="display:none;">
+            No courses found. Try a different keyword.
+        </p>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-lg-4 col-md-6">
+                    <h4>Engineering Tutor</h4>
+                    <p>Learn programming, data science, AI, machine learning, and web development with practical training and expert guidance.</p>
+                    <div class="social-icons">
+                        <i class="bi bi-facebook"></i>
+                        <i class="bi bi-instagram"></i>
+                        <i class="bi bi-youtube"></i>
+                        <i class="bi bi-linkedin"></i>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5>Popular Courses</h5>
+                    <ul class="footer-links">
+                        <li><a href="python-course.html">Python Programming</a></li>
+                        <li><a href="java-course.html">Java Full Stack</a></li>
+                        <li><a href="mern-course.html">MERN Stack</a></li>
+                        <li><a href="ai-course.html">AI & Machine Learning</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contact Us</h5>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt-fill"></i> Delhi, India</li>
+                        <li><i class="bi bi-telephone-fill"></i> +91 98765 43210</li>
+                        <li><i class="bi bi-envelope-fill"></i> info@engineeringtutor.com</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footer-bottom">
+                <p>© 2026 Engineering Tutor. All Rights Reserved.</p>
+                <p>Designed for demo purpose.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        const IMG = [
+            "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "https://images.pexels.com/photos/270348/pexels-photo-270348.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "https://images.pexels.com/photos/11035380/pexels-photo-11035380.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&cs=tinysrgb&w=600"
+        ];
+
+        const extraCats = ["Programming", "Web Dev", "AI", "Data Science", "Security", "Cloud", "Mobile", "Design", "Marketing", "Business"];
+
+        const grid = document.getElementById("courseGrid");
+
+        function buildCourses(data) {
+            const flagship = (data.flagship || []).map(c => ({
+                name: c.name, cat: c.cat, fee: c.fee, rating: c.rating,
+                desc: c.desc, img: IMG[0], link: c.page || "enroll.html", feeParam: c.fee
+            }));
+
+            const extraNames = data.extra || [];
+
+            const courses = [];
+            flagship.forEach((c, i) => {
+                courses.push({ ...c, img: IMG[i % IMG.length] });
+            });
+            extraNames.forEach((name, i) => {
+                const fee = 4999 + ((i * 137) % 9000);
+                courses.push({
+                    name,
+                    cat: extraCats[i % extraCats.length],
+                    fee, feeParam: fee,
+                    rating: (4.3 + ((i * 7) % 7) / 10).toFixed(1),
+                    desc: "Job-oriented vocational training with mentor support.",
+                    img: IMG[i % IMG.length],
+                    link: "enroll.html"
+                });
+            });
+            return courses;
+        }
+
+        function render(list) {
+            grid.innerHTML = list.map(c => `
+                <div class="col-lg-4 col-md-6 course-item">
+                    <div class="course-card">
+                        <img src="${c.img}" class="img-fluid" alt="${c.name}">
+                        <div class="p-4">
+                            <span class="badge bg-warning text-dark mb-2">${c.cat}</span>
+                            <h4>${c.name}</h4>
+                            <p>${c.desc}</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-primary fw-bold">₹${Number(c.fee).toLocaleString("en-IN")}</span>
+                                <span class="text-muted"><i class="bi bi-star-fill text-warning"></i> ${c.rating}</span>
+                            </div>
+                            <a href="${c.link}" class="btn btn-warning w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Load dynamic content from the CMS; fall back to a static list if offline.
+        fetch("/api/content")
+            .then(r => r.json())
+            .then(d => render(buildCourses(d)))
+            .catch(() => {
+                const fallback = {
+                    flagship: [
+                        { name: "Python Programming", cat: "Programming", fee: 7999, rating: 4.8, desc: "Beginner to Advanced with live projects.", page: "python-course.html" },
+                        { name: "Java Full Stack", cat: "Java", fee: 9499, rating: 4.7, desc: "Build enterprise web apps end to end.", page: "java-course.html" },
+                        { name: "MERN Stack", cat: "Web Dev", fee: 10999, rating: 4.9, desc: "MongoDB, Express, React and Node.js.", page: "mern-course.html" },
+                        { name: "Artificial Intelligence", cat: "AI", fee: 11999, rating: 4.8, desc: "Neural networks, NLP and computer vision.", page: "ai-course.html" },
+                        { name: "Machine Learning", cat: "Data Science", fee: 12499, rating: 4.9, desc: "Supervised, unsupervised and deep learning.", page: "ml-course.html" },
+                        { name: "Cyber Security", cat: "Security", fee: 9999, rating: 4.7, desc: "Ethical hacking and network defense.", page: "cyber-course.html" }
+                    ],
+                    extra: ["C++ Programming", "Java Basics", "Web Development", "Data Science", "Cloud Computing", "UI/UX Design"]
+                };
+                render(buildCourses(fallback));
+            });
+
+        function filterCourses() {
+            const q = document.getElementById('courseSearch').value.toLowerCase();
+            const items = document.querySelectorAll('.course-item');
+            let visible = 0;
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                const show = text.includes(q);
+                item.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            document.getElementById('noResult').style.display = visible ? 'none' : 'block';
+        }
+    </script>
+
+</body>
+
+</html>

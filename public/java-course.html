@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Java Full Stack Course | Engineering Tutor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+
+                <span class="logo-circle">ET</span>
+
+                <span class="logo-text">Engineering Tutor</span>
+
+            </a>
+
+            <button class="navbar-toggler bg-light"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbar">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbar">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle" href="courses.html" data-bs-toggle="dropdown">Courses</a>
+
+                        <ul class="dropdown-menu dropdown-menu-wide">
+
+                            <li class="drop-head">Flagship Programs</li>
+
+                            <li><a class="dropdown-item" href="python-course.html"><i class="bi bi-code-slash"></i> Python Programming</a></li>
+
+                            <li><a class="dropdown-item active" href="java-course.html"><i class="bi bi-cup-hot"></i> Java Full Stack</a></li>
+
+                            <li><a class="dropdown-item" href="mern-course.html"><i class="bi bi-layers"></i> MERN Stack</a></li>
+
+                            <li><a class="dropdown-item" href="ai-course.html"><i class="bi bi-cpu"></i> Artificial Intelligence</a></li>
+
+                            <li><a class="dropdown-item" href="ml-course.html"><i class="bi bi-graph-up-arrow"></i> Machine Learning</a></li>
+
+                            <li><a class="dropdown-item" href="cyber-course.html"><i class="bi bi-shield-lock"></i> Cyber Security</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li><a class="dropdown-item dropdown-view-all" href="courses.html"><i class="bi bi-grid-3x3-gap-fill"></i> View All 120+ Courses</a></li>
+
+                        </ul>
+
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+                </ul>
+
+                <a href="admin.html" class="btn btn-outline-light px-3 me-2">Admin</a>
+
+                    <a href="login.html" class="btn btn-outline-light px-3 me-2">Login</a>
+
+                    <a href="signup.html" class="btn btn-light px-3 me-2">Sign Up</a>
+
+                    <a href="enroll.html" class="btn btn-warning px-4">Enroll Now</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= COURSE HERO ================= -->
+
+    <section class="course-hero">
+
+        <div class="course-hero-overlay"></div>
+
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-7">
+
+                    <span class="course-badge">Beginner to Advanced</span>
+
+                    <h1>Java Full Stack Master Course</h1>
+
+                    <p>
+
+                        Learn core Java, advanced Java, Spring Boot, frontend, databases, and build complete web applications with live projects and expert mentorship.
+
+                    </p>
+
+                    <div class="course-hero-info">
+
+                        <span><i class="bi bi-clock-fill"></i> 4 Months</span>
+
+                        <span><i class="bi bi-camera-video-fill"></i> Live + Recorded</span>
+
+                        <span><i class="bi bi-award-fill"></i> Certificate</span>
+
+                    </div>
+
+                    <div class="course-hero-buttons">
+
+                        <a href="enroll.html" class="btn btn-warning btn-lg">Register Now</a>
+
+                        <a href="#syllabus" class="btn btn-outline-light btn-lg">View Syllabus</a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <div class="course-price-card">
+
+                        <h3>Course Fee</h3>
+
+                        <div class="course-price">₹9,499</div>
+
+                        <p>One-time payment. Demo content for project presentation.</p>
+
+                        <ul>
+
+                            <li><i class="bi bi-check-circle-fill"></i> 40+ Live Classes</li>
+
+                            <li><i class="bi bi-check-circle-fill"></i> 6 Practical Projects</li>
+
+                            <li><i class="bi bi-check-circle-fill"></i> Doubt Support</li>
+
+                            <li><i class="bi bi-check-circle-fill"></i> Interview Preparation</li>
+
+                        </ul>
+
+                        <a href="checkout.html?course=Java%20Full%20Stack&fee=9499" class="btn btn-primary w-100">Enroll in Java Course</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= COURSE OVERVIEW ================= -->
+
+    <section class="container py-5">
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <div class="course-detail-card">
+
+                    <h2>Course Overview</h2>
+
+                    <p>
+
+                        This Java Full Stack course is designed for beginners and working professionals who want to become backend and full stack developers. You will learn Java fundamentals, OOP, collections, JDBC, Spring Boot, REST APIs, frontend integration, and deployment.
+
+                    </p>
+
+                    <div class="row g-3 mt-3">
+
+                        <div class="col-md-4">
+
+                            <div class="course-feature-box">
+
+                                <i class="bi bi-laptop"></i>
+
+                                <h5>Mode</h5>
+
+                                <p>Online / Classroom</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="course-feature-box">
+
+                                <i class="bi bi-bar-chart-fill"></i>
+
+                                <h5>Level</h5>
+
+                                <p>Beginner Friendly</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="course-feature-box">
+
+                                <i class="bi bi-briefcase-fill"></i>
+
+                                <h5>Projects</h5>
+
+                                <p>Real Assignments</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="teacher-card">
+
+                    <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=500"
+                        alt="Ravi Teja">
+
+                    <h3>Ravi Teja</h3>
+
+                    <span>Senior Java Trainer</span>
+
+                    <p>
+
+                        9+ years of industry and teaching experience in Java, Spring Boot, microservices, and enterprise application development.
+
+                    </p>
+
+                    <div class="teacher-stats">
+
+                        <strong>4.8</strong>
+
+                        <span><i class="bi bi-star-fill"></i> Trainer Rating</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SYLLABUS ================= -->
+
+    <section id="syllabus" class="syllabus-section py-5">
+
+        <div class="container">
+
+            <h2 class="text-center mb-5">Java Full Stack Syllabus</h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="syllabus-card">
+
+                        <span>Module 01</span>
+
+                        <h4>Core Java</h4>
+
+                        <ul>
+
+                            <li>JDK, JRE, JVM concepts</li>
+
+                            <li>Variables, data types, operators</li>
+
+                            <li>Control statements</li>
+
+                            <li>Arrays and strings</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="syllabus-card">
+
+                        <span>Module 02</span>
+
+                        <h4>OOP & Collections</h4>
+
+                        <ul>
+
+                            <li>Classes, objects, constructors</li>
+
+                            <li>Inheritance and polymorphism</li>
+
+                            <li>List, Set, Map collections</li>
+
+                            <li>Exception handling</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="syllabus-card">
+
+                        <span>Module 03</span>
+
+                        <h4>JDBC & Databases</h4>
+
+                        <ul>
+
+                            <li>MySQL connectivity</li>
+
+                            <li>CRUD operations</li>
+
+                            <li>Prepared statements</li>
+
+                            <li>Transaction management</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="syllabus-card">
+
+                        <span>Module 04</span>
+
+                        <h4>Spring Boot</h4>
+
+                        <ul>
+
+                            <li>Spring Boot setup</li>
+
+                            <li>REST API development</li>
+
+                            <li>Dependency injection</li>
+
+                            <li>Security basics</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="syllabus-card">
+
+                        <span>Module 05</span>
+
+                        <h4>Frontend Integration</h4>
+
+                        <ul>
+
+                            <li>HTML, CSS, JavaScript</li>
+
+                            <li>Bootstrap basics</li>
+
+                            <li>Connect frontend to API</li>
+
+                            <li>State and forms</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="syllabus-card">
+
+                        <span>Module 06</span>
+
+                        <h4>Projects & Deployment</h4>
+
+                        <ul>
+
+                            <li>Student management system</li>
+
+                            <li>EMS mini project</li>
+
+                            <li>API deployment</li>
+
+                            <li>Resume and interview questions</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= REGISTER ================= -->
+
+    <section id="register" class="container py-5">
+
+        <div class="register-box">
+
+            <div>
+
+                <h2>Register for Java Full Stack</h2>
+
+                <p>Start learning Java with expert mentorship and practical projects.</p>
+
+            </div>
+
+            <a href="enroll.html" class="btn btn-warning btn-lg">Call to Enroll</a>
+
+        </div>
+
+    </section>
+
+    <!-- ================= STUDENT FEEDBACK ================= -->
+
+    <section class="course-feedback-section py-5">
+
+        <div class="container">
+
+            <h2 class="text-center mb-5">Student Feedback</h2>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="course-feedback-card">
+
+                        <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Sahil Khan">
+
+                        <div class="testimonial-stars">
+
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+
+                        </div>
+
+                        <p>"The Java course explained Spring Boot clearly. The projects helped me understand backend development step by step."</p>
+
+                        <h5>Sahil Khan</h5>
+
+                        <span>Java Batch Student</span>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="course-feedback-card">
+
+                        <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Meera Nair">
+
+                        <div class="testimonial-stars">
+
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+
+                        </div>
+
+                        <p>"Very practical training. I built my first full stack app and gained confidence for interviews."</p>
+
+                        <h5>Meera Nair</h5>
+
+                        <span>College Student</span>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="course-feedback-card">
+
+                        <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Arjun Rao">
+
+                        <div class="testimonial-stars">
+
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+
+                        </div>
+
+                        <p>"Best Java training for beginners. The mentor explained every topic with real examples."</p>
+
+                        <h5>Arjun Rao</h5>
+
+                        <span>Beginner Developer</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <h4>Engineering Tutor</h4>
+
+                    <p>Learn programming, data science, AI, machine learning, and web development with practical training and expert guidance.</p>
+
+                    <div class="social-icons">
+
+                        <i class="bi bi-facebook"></i>
+
+                        <i class="bi bi-instagram"></i>
+
+                        <i class="bi bi-youtube"></i>
+
+                        <i class="bi bi-linkedin"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h5>Quick Links</h5>
+
+                    <ul class="footer-links">
+
+                        <li><a href="index.html">Home</a></li>
+
+                        <li><a href="about.html">About</a></li>
+
+                        <li><a href="services.html">Services</a></li>
+
+                        <li><a href="contact.html">Contact</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Popular Courses</h5>
+
+                    <ul class="footer-links">
+
+                        <li><a href="python-course.html">Python Programming</a></li>
+
+                        <li><a href="java-course.html">Java Full Stack</a></li>
+
+                        <li><a href="mern-course.html">MERN Stack</a></li>
+
+                        <li><a href="ai-course.html">AI & Machine Learning</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Contact Us</h5>
+
+                    <ul class="footer-contact">
+
+                        <li><i class="bi bi-geo-alt-fill"></i> Delhi, India</li>
+
+                        <li><i class="bi bi-telephone-fill"></i> +91 98765 43210</li>
+
+                        <li><i class="bi bi-envelope-fill"></i> info@engineeringtutor.com</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footer-bottom">
+
+                <p>© 2026 Engineering Tutor. All Rights Reserved.</p>
+
+                <p>Designed for demo purpose.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
