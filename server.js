@@ -60,7 +60,7 @@ const razorpay = new Razorpay({
 });
 
 // ---------- Admin auth (simple token) ----------
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Sahil7389";
 function makeToken() {
   return crypto.randomBytes(24).toString("hex");
 }
